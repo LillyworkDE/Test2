@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -55,6 +56,66 @@ a:hover {
 
 pre {
     color: yellow;
+}
+
+/* NEU: UNRANKED ENCRYPTION ARCHIVE */
+.encryption {
+    border: 2px dashed lime;
+    padding: 20px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    overflow-wrap: anywhere;
+}
+
+.encryption h2 {
+    color: lime;
+    text-shadow: 0 0 5px lime;
+}
+
+.code-table {
+    color: yellow;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.encryption input {
+    background-color: black;
+    color: lime;
+    border: 1px solid lime;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    padding: 10px;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+.encryption button {
+    background-color: black;
+    color: lime;
+    border: 1px solid lime;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    padding: 10px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.encryption button:hover {
+    background-color: lime;
+    color: black;
+}
+
+#encodedResult {
+    color: yellow;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+    min-height: 1.5em;
+}
+
+.archive-warning {
+    color: red;
 }
 </style>
 </head>
@@ -121,6 +182,89 @@ Nicht für Algorithmen.
 
 <hr>
 
+<!-- NEU: GEHEIMCODE -->
+<div class="encryption">
+
+<h2>🔐 ENCRYPTION ARCHIVE // 001</h2>
+
+<p class="archive-warning">
+⚠ UNAUTHORIZED ACCESS DETECTED ⚠
+</p>
+
+<p>
+Das MWP kennt deinen Namen.
+Aber kennt es auch deine Sprache?
+</p>
+
+<p>
+Willkommen im UNRANKED-Verschlüsselungsarchiv.
+Lerne den Code. Verschlüssele deine Identität.
+</p>
+
+<hr>
+
+<h3>SUBSTITUTION PROTOCOL</h3>
+
+<pre class="code-table">
+A = !     B = §     C = €     D = &
+E = #     F = +     G = ?     H = %
+I = /     J = {     K = }     L = =
+M = ~     N = µ     O = °     P = ¶
+Q = ¿     R = ®     S = $     T = †
+U = ∆     V = √     W = ω     X = ×
+Y = ¥     Z = Ω
+</pre>
+
+<hr>
+
+<h3>YOUR MISSION: ENCODE YOUR NAME</h3>
+
+<p>
+Gib deinen Namen ein und übersetze ihn in die Sprache des Widerstands.
+</p>
+
+<label for="nameInput">DEIN NAME:</label><br><br>
+
+<input
+    type="text"
+    id="nameInput"
+    placeholder="NAME EINGEBEN..."
+    autocomplete="off"
+    maxlength="60"
+>
+
+<br>
+
+<button type="button" onclick="encodeName()">
+[ ENCODE IDENTITY ]
+</button>
+
+<p>DEIN VERSCHLÜSSELTER NAME:</p>
+
+<p id="encodedResult">_ _ _</p>
+
+<button type="button" onclick="copyCode()">
+[ COPY CODE ]
+</button>
+
+<p id="copyMessage"></p>
+
+<hr>
+
+<p>
+MERKE DIR DEN CODE.
+<br>
+SCHREIBE DEINEN VERSCHLÜSSELTEN NAMEN IN DEN PRÄSENTATIONSCHAT.
+</p>
+
+<p>
+NO SCORE. NO CONTROL. HUMANITY.
+</p>
+
+</div>
+
+<hr>
+
 <h2>Links</h2>
 
 <ul>
@@ -135,5 +279,59 @@ Besucher Nr. 000042
 
 </div>
 
+<script>
+const secretAlphabet = {
+    A: "!", B: "§", C: "€", D: "&",
+    E: "#", F: "+", G: "?", H: "%",
+    I: "/", J: "{", K: "}", L: "=",
+    M: "~", N: "µ", O: "°", P: "¶",
+    Q: "¿", R: "®", S: "$", T: "†",
+    U: "∆", V: "√", W: "ω", X: "×",
+    Y: "¥", Z: "Ω"
+};
+
+function encodeName() {
+    const input = document.getElementById("nameInput").value
+        .toUpperCase()
+        .replace(/Ä/g, "AE")
+        .replace(/Ö/g, "OE")
+        .replace(/Ü/g, "UE")
+        .replace(/ß/g, "SS");
+
+    const result = Array.from(input).map(character => {
+        if (secretAlphabet[character]) {
+            return secretAlphabet[character];
+        }
+
+        // Leerzeichen und Satzzeichen bleiben unverändert.
+        return character;
+    }).join("");
+
+    document.getElementById("encodedResult").textContent =
+        result || "_ _ _";
+
+    document.getElementById("copyMessage").textContent = "";
+}
+
+async function copyCode() {
+    const result = document.getElementById("encodedResult").textContent;
+    const message = document.getElementById("copyMessage");
+
+    if (!result || result === "_ _ _") {
+        message.textContent = "ZUERST EINEN NAMEN ENCODIEREN.";
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(result);
+        message.textContent = "CODE KOPIERT. JOIN THE RESISTANCE.";
+    } catch (error) {
+        message.textContent =
+            "Kopieren nicht möglich. Bitte markiere den Code und kopiere ihn manuell.";
+    }
+}
+</script>
+
 </body>
 </html>
+
